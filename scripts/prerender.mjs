@@ -42,4 +42,6 @@ for(const route of extra){
 const xml='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+all.map(route=>'<url><loc>https://www.pousadaviladitalia.com.br'+route+'</loc></url>').join('')+'</urlset>';
 fs.writeFileSync('dist/sitemap.xml',xml);
 fs.writeFileSync('dist/routes.json',JSON.stringify(all));
+// RealFavicon (Omar 13/12/2026): gerar PNGs validos a partir dos icones oficiais ja no repo
+for(const [src,dst] of [['dist/android-chrome-192x192.png','dist/web-app-manifest-192x192.png'],['dist/android-chrome-512x512.png','dist/web-app-manifest-512x512.png'],['dist/apple-touch-icon.png','dist/favicon-96x96.png']]){if(fs.existsSync(src))fs.copyFileSync(src,dst);}
 console.log('Rendered '+routes.length+' indexable routes + '+extra.length+' static blog pages (padrao index aplicado) and a noindex 404.');
